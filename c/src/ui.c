@@ -10,15 +10,16 @@ UITitle uiTitle = {
     {180, 340}, // textLoad
     {160, 400, 480, 80}, // buttonQuit
     {180, 420}, // textQuit
-    {80, 160, 0, 80, 80, 80}, // arrow
 };
 
 UISelect uiSelect = {
     {20, 20}, // textTitle
     {740, 20, 40, 40}, // buttonBack
     {80, 80, 640, 400}, // buttonRect
-    {80, 80, 0, 80, 640, 80}, // buttons
-    {100, 100, 0, 80, 640, 80}, // textButton
+    {80, 80}, // buttonStart
+    {640, 80}, // buttonSize
+    {0, 80}, // buttonStep
+    {20, 20}, // textButton
     {80, 500, 80, 80}, // buttonNew
     {180, 500, 80, 80}, // buttonDelete
 };
@@ -26,6 +27,12 @@ UISelect uiSelect = {
 UIField uiField = {
     {20, 560}, // textTutorial
     {740, 20, 40, 40}, // buttonMenu
+    {740, 540, 40, 40}, // buttonInventory
+};
+
+UIInventory uiInventory = {
+    {40, 80, 720, 440}, // rect
+    {720, 80, 40, 40}, // buttonClose
 };
 
 UIMenu uiMenu = {
@@ -39,5 +46,4 @@ UIMenu uiMenu = {
     {180, 360}, // textSave
     {160, 420, 480, 80}, // buttonQuit
     {180, 440}, // textQuit
-    {80, 180, 0, 80, 80, 80}, // arrow
 };

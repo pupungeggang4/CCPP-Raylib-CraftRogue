@@ -5,49 +5,51 @@
 #include "types.h"
 
 struct UITitle {
-    int textTitle[4];
-    int buttonAdventure[4];
-    int textAdventure[4];
-    int buttonSurvival[4];
-    int textSurvival[4];
-    int buttonLoad[4];
-    int textLoad[4];
-    int buttonQuit[4];
-    int textQuit[4];
-    int arrow[6];
+    Vector2 textTitle;
+    Rectangle buttonAdventure;
+    Vector2 textAdventure;
+    Rectangle buttonSurvival;
+    Vector2 textSurvival;
+    Rectangle buttonLoad;
+    Vector2 textLoad;
+    Rectangle buttonQuit;
+    Vector2 textQuit;
 };
 
 struct UISelect {
-    int textTitle[4];
-    int buttonBack[4];
-    int buttonRect[4];
-    int buttons[6];
-    int textbutton[6];
-    int buttonNew[4];
-    int buttonDelete[4];
+    Vector2 textTitle;
+    Rectangle buttonBack;
+    Rectangle buttonRect;
+    Vector2 buttonStart;
+    Vector2 buttonSize;
+    Vector2 buttonStep;
+    Vector2 textbutton;
+    Rectangle buttonNew;
+    Rectangle buttonDelete;
 };
 
 struct UIField {
-    int textTutorial[4];
-    int buttonMenu[4];
+    Vector2 textTutorial;
+    Rectangle buttonMenu;
+    Rectangle buttonInventory;
 };
 
 struct UIMenu {
-    int rect[4];
-    int textPaused[4];
-    int buttonResume[4];
-    int textResume[4];
-    int buttonGiveUp[4];
-    int textGiveUp[4];
-    int buttonSave[4];
-    int textSave[4];
-    int buttonQuit[4];
-    int textQuit[4];
-    int arrow[6];
+    Rectangle rect;
+    Vector2 textPaused;
+    Rectangle buttonResume;
+    Vector2 textResume;
+    Rectangle buttonGiveUp;
+    Vector2 textGiveUp;
+    Rectangle buttonSave;
+    Vector2 textSave;
+    Rectangle buttonQuit;
+    Vector2 textQuit;
 };
 
 struct UIInventory {
-
+    Rectangle rect;
+    Rectangle buttonClose;
 };
 
 extern UITitle uiTitle;

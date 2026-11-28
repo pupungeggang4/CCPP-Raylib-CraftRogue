@@ -2,7 +2,7 @@
 
 #include "asset.h"
 #include "ui.h"
-#include "util.h"
+
 #include "render.h"
 #include "gamevar.h"
 
@@ -19,9 +19,9 @@ void sceneSelectRender(GameVar* gameVar) {
     if (gameVar->state == ST_SELECT_WORLD) {
         drawText("Select World", uiSelect.textTitle, 20, BLACK);
         for (int i = 0; i < 5; i++) {
-            int rect[4] = {
-                uiSelect.buttons[0], uiSelect.buttons[1] + uiSelect.buttons[3] * i,
-                uiSelect.buttons[4], uiSelect.buttons[5]
+            Rectangle rect = {
+                uiSelect.buttonStart.x, uiSelect.buttonStart.y + uiSelect.buttonStep.y * i,
+                uiSelect.buttonSize.x, uiSelect.buttonSize.y
             };
 
             if (gameVar->savedWorld[i].valid) drawRect(rect, PINK);
@@ -30,9 +30,9 @@ void sceneSelectRender(GameVar* gameVar) {
     } else if (gameVar->state == ST_SELECT_CHARACTER) {
         drawText("Select Character", uiSelect.textTitle, 20, BLACK);
         for (int i = 0; i < 5; i++) {
-            int rect[4] = {
-                uiSelect.buttons[0], uiSelect.buttons[1] + uiSelect.buttons[3] * i,
-                uiSelect.buttons[4], uiSelect.buttons[5]
+            Rectangle rect = {
+                uiSelect.buttonStart.x, uiSelect.buttonStart.y + uiSelect.buttonStep.y * i,
+                uiSelect.buttonSize.x, uiSelect.buttonSize.y
             };
 
             if (gameVar->savedCharacter[i].valid) drawRect(rect, PINK);
@@ -54,24 +54,24 @@ void sceneSelectKeyHandle(GameVar* gameVar) {
 
 void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
     if (button == LEFT) {
-        if (utilPointInsideRectUI(pos, uiSelect.buttonBack)) {
+        if (CheckCollisionPointRec(pos, uiSelect.buttonBack)) {
             if (gameVar->state == ST_SELECT_WORLD) gameVar->sceneNext = S_TITLE;
             else if (gameVar->state == ST_SELECT_CHARACTER) gameVar->state = ST_SELECT_WORLD;
         }
 
         if (gameVar->state == ST_SELECT_WORLD) {
             for (int i = 0; i < 5; i++) {
-                int rect[4] = {
-                    uiSelect.buttons[0], uiSelect.buttons[1] + uiSelect.buttons[3] * i,
-                    uiSelect.buttons[4], uiSelect.buttons[5]
+                Rectangle rect = {
+                    uiSelect.buttonStart.x, uiSelect.buttonStart.y + uiSelect.buttonStep.y * i,
+                    uiSelect.buttonSize.x, uiSelect.buttonSize.y
                 };
 
-                if (utilPointInsideRectUI(pos, rect)) {
+                if (CheckCollisionPointRec(pos, rect)) {
                     if (gameVar->savedWorld[i].valid) gameVar->state = ST_SELECT_CHARACTER;
                 }
             }
 
-            if (utilPointInsideRectUI(pos, uiSelect.buttonNew)) {
+            if (CheckCollisionPointRec(pos, uiSelect.buttonNew)) {
                 for (int i = 0; i < 5; i++) {
                     if (!gameVar->savedWorld[i].valid) {
                         gameVar->savedWorld[i].valid = 1;
@@ -81,17 +81,17 @@ void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
             }
         } else if (gameVar->state == ST_SELECT_CHARACTER) {
             for (int i = 0; i < 5; i++) {
-                int rect[4] = {
-                    uiSelect.buttons[0], uiSelect.buttons[1] + uiSelect.buttons[3] * i,
-                    uiSelect.buttons[4], uiSelect.buttons[5]
+                Rectangle rect = {
+                    uiSelect.buttonStart.x, uiSelect.buttonStart.y + uiSelect.buttonStep.y * i,
+                    uiSelect.buttonSize.x, uiSelect.buttonSize.y
                 };
 
-                if (utilPointInsideRectUI(pos, rect)) {
+                if (CheckCollisionPointRec(pos, rect)) {
                     if (gameVar->savedCharacter[i].valid) gameVar->sceneNext = S_FIELD;
                 }
             }
 
-            if (utilPointInsideRectUI(pos, uiSelect.buttonNew)) {
+            if (CheckCollisionPointRec(pos, uiSelect.buttonNew)) {
                 for (int i = 0; i < 5; i++) {
                     if (!gameVar->savedCharacter[i].valid) {
                         gameVar->savedCharacter[i].valid = 1;

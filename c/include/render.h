@@ -3,8 +3,8 @@
 
 #include "includes.h"
 
-void drawText(const char*, int[4], int, Color);
-void drawRect(int[4], Color);
-void drawTexture(Texture2D, int[2]);
+void drawText(const char*, Vector2, int, Color);
+void drawRect(Rectangle, Color);
+void drawTexture(Texture2D, Rectangle);
 
 #endif

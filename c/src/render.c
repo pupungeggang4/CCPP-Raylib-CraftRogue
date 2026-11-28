@@ -1,13 +1,14 @@
 #include "render.h"
 
-void drawText(const char* text, int pos[4], int size, Color color) {
-    DrawText(text, pos[0], pos[1], size, color);
+void drawText(const char* text, Vector2 pos, int size, Color color) {
+    DrawTextEx(GetFontDefault(), text, pos, size, size / 10.0f, color);
 }
 
-void drawRect(int pos[4], Color color) {
-    DrawRectangle(pos[0], pos[1], pos[2], pos[3], color);
+void drawRect(Rectangle pos, Color color) {
+    DrawRectangleRec(pos, color);
 }
 
-void drawTexture(Texture2D texture, int pos[2]) {
-    DrawTexture(texture, pos[0], pos[1], WHITE);
+void drawTexture(Texture2D texture, Rectangle rect) {
+    Vector2 pos = {rect.x, rect.y};
+    DrawTextureV(texture, pos, WHITE);
 }

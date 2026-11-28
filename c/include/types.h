@@ -15,7 +15,7 @@ typedef struct GameVar GameVar;
 typedef struct UITitle UITitle;
 typedef struct UISelect UISelect;
 typedef struct UIField UIField;
-typedef struct UIInvnetory UIInventory;
+typedef struct UIInventory UIInventory;
 typedef struct UIMenu UIMenu;
 
 #endif
