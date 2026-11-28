@@ -1,6 +1,7 @@
 #include "gamevar.h"
 
 #include "asset.h"
+#include "save.h"
 #include "scene.h"
 #include "game.h"
 
@@ -25,7 +26,7 @@ void gameInit(GameVar* gameVar) {
     gameVar->running = 1;
 
     assetLoad(&asset);
-
+    saveRead(gameVar);
     sceneTitleReady(gameVar);
 }
 

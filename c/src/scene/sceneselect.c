@@ -3,6 +3,7 @@
 #include "asset.h"
 #include "ui.h"
 
+#include "save.h"
 #include "render.h"
 #include "gamevar.h"
 
@@ -16,7 +17,7 @@ void sceneSelectUpdate(GameVar* gameVar) {
 
 void sceneSelectRender(GameVar* gameVar) { 
     drawRect(uiSelect.buttonRect, YELLOW);
-    if (gameVar->state == ST_SELECT_WORLD) {
+    if (gameVar->state == ST_SELECT_WORLD || gameVar->state == ST_DELETE_WORLD) {
         drawText("Select World", uiSelect.textTitle, 20, BLACK);
         for (int i = 0; i < 5; i++) {
             Rectangle rect = {
@@ -27,7 +28,7 @@ void sceneSelectRender(GameVar* gameVar) {
             if (gameVar->savedWorld[i].valid) drawRect(rect, PINK);
             else drawRect(rect, GRAY);
         }
-    } else if (gameVar->state == ST_SELECT_CHARACTER) {
+    } else if (gameVar->state == ST_SELECT_CHARACTER || gameVar->state == ST_DELETE_CHARACTER) {
         drawText("Select Character", uiSelect.textTitle, 20, BLACK);
         for (int i = 0; i < 5; i++) {
             Rectangle rect = {
@@ -74,11 +75,27 @@ void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
             if (CheckCollisionPointRec(pos, uiSelect.buttonNew)) {
                 for (int i = 0; i < 5; i++) {
                     if (!gameVar->savedWorld[i].valid) {
-                        gameVar->savedWorld[i].valid = 1;
+                        gameVar->savedWorld[i].valid = TRUE;
+                        saveWrite(gameVar);
                         break;
                     }
                 }
+            } else if (CheckCollisionPointRec(pos, uiSelect.buttonDelete)) {
+                gameVar->state = ST_DELETE_WORLD;
             }
+        } else if (gameVar->state == ST_DELETE_WORLD) {
+            for (int i = 0; i < 5; i++) {
+                Rectangle rect = {
+                    uiSelect.buttonStart.x, uiSelect.buttonStart.y + uiSelect.buttonStep.y * i,
+                    uiSelect.buttonSize.x, uiSelect.buttonSize.y
+                };
+
+                if (CheckCollisionPointRec(pos, rect)) {
+                    gameVar->savedWorld[i].valid = FALSE;
+                    saveWrite(gameVar);
+                }
+            }
+            gameVar->state = ST_SELECT_WORLD;
         } else if (gameVar->state == ST_SELECT_CHARACTER) {
             for (int i = 0; i < 5; i++) {
                 Rectangle rect = {
@@ -95,10 +112,26 @@ void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
                 for (int i = 0; i < 5; i++) {
                     if (!gameVar->savedCharacter[i].valid) {
                         gameVar->savedCharacter[i].valid = 1;
+                        saveWrite(gameVar);
                         break;
                     }
                 }
+            } else if (CheckCollisionPointRec(pos, uiSelect.buttonDelete)) {
+                gameVar->state = ST_DELETE_CHARACTER;
             }
+        } else if (gameVar->state == ST_DELETE_CHARACTER) {
+            for (int i = 0; i < 5; i++) {
+                Rectangle rect = {
+                    uiSelect.buttonStart.x, uiSelect.buttonStart.y + uiSelect.buttonStep.y * i,
+                    uiSelect.buttonSize.x, uiSelect.buttonSize.y
+                };
+
+                if (CheckCollisionPointRec(pos, rect)) {
+                    gameVar->savedCharacter[i].valid = FALSE;
+                    saveWrite(gameVar);
+                }
+            }
+            gameVar->state = ST_SELECT_CHARACTER;
         }
     }
 }
