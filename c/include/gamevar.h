@@ -2,6 +2,7 @@
 #define GAMEVAR_H
 
 #include "includes.h"
+#include "types.h"
 
 struct SavedWorld {
     int valid;

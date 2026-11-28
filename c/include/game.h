@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include "includes.h"
+#include "types.h"
 
 void gameInit(GameVar*);
 void gameLoop(GameVar*);

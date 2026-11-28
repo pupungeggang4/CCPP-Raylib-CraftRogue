@@ -33,17 +33,17 @@ void sceneTitleKeyHandle(GameVar* gameVar) {
     if (IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) gameVar->selectedTitle = (gameVar->selectedTitle + 3) % 4;
     else if (IsKeyPressed(KEY_S) || IsKeyPressed(KEY_DOWN)) gameVar->selectedTitle = (gameVar->selectedTitle + 1) % 4;
     else if (IsKeyPressed(KEY_ENTER)) {
-        if (gameVar->selectedTitle == 0) gameVar->sceneNext = SELECT;
-        else if (gameVar->selectedTitle == 1) gameVar->sceneNext = FIELD;
-        else if (gameVar->selectedTitle == 3) gameVar->running = 0;
+        if (gameVar->selectedTitle == 0) gameVar->sceneNext = S_SELECT;
+        else if (gameVar->selectedTitle == 1) gameVar->sceneNext = S_FIELD;
+        else if (gameVar->selectedTitle == 3) gameVar->running = FALSE;
     }
 }
 
 void sceneTitleMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
     if (button == LEFT) {
-        if (utilPointInsideRectUI(pos, uiTitle.buttonAdventure)) gameVar->sceneNext = SELECT;
-        if (utilPointInsideRectUI(pos, uiTitle.buttonSurvival)) gameVar->sceneNext = FIELD;
-        if (utilPointInsideRectUI(pos, uiTitle.buttonQuit)) gameVar->running = 0;
+        if (utilPointInsideRectUI(pos, uiTitle.buttonAdventure)) gameVar->sceneNext = S_SELECT;
+        if (utilPointInsideRectUI(pos, uiTitle.buttonSurvival)) gameVar->sceneNext = S_FIELD;
+        if (utilPointInsideRectUI(pos, uiTitle.buttonQuit)) gameVar->running = FALSE;
     }
 }
 

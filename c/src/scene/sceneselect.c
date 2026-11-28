@@ -7,7 +7,7 @@
 #include "gamevar.h"
 
 void sceneSelectReady(GameVar* gameVar) {
-    gameVar->state = SELECT_WORLD;
+    gameVar->state = ST_SELECT_WORLD;
 }
 
 void sceneSelectUpdate(GameVar* gameVar) {
@@ -16,7 +16,7 @@ void sceneSelectUpdate(GameVar* gameVar) {
 
 void sceneSelectRender(GameVar* gameVar) { 
     drawRect(uiSelect.buttonRect, YELLOW);
-    if (gameVar->state == SELECT_WORLD) {
+    if (gameVar->state == ST_SELECT_WORLD) {
         drawText("Select World", uiSelect.textTitle, 20, BLACK);
         for (int i = 0; i < 5; i++) {
             int rect[4] = {
@@ -27,7 +27,7 @@ void sceneSelectRender(GameVar* gameVar) {
             if (gameVar->savedWorld[i].valid) drawRect(rect, PINK);
             else drawRect(rect, GRAY);
         }
-    } else if (gameVar->state == SELECT_CHARACTER) {
+    } else if (gameVar->state == ST_SELECT_CHARACTER) {
         drawText("Select Character", uiSelect.textTitle, 20, BLACK);
         for (int i = 0; i < 5; i++) {
             int rect[4] = {
@@ -47,19 +47,19 @@ void sceneSelectRender(GameVar* gameVar) {
 
 void sceneSelectKeyHandle(GameVar* gameVar) {
     if (IsKeyPressed(KEY_ESCAPE)) {
-        if (gameVar->state == SELECT_WORLD) gameVar->sceneNext = TITLE;
-        else if (gameVar->state == SELECT_CHARACTER) gameVar->state = SELECT_WORLD;
+        if (gameVar->state == ST_SELECT_WORLD) gameVar->sceneNext = S_TITLE;
+        else if (gameVar->state == ST_SELECT_CHARACTER) gameVar->state = ST_SELECT_WORLD;
     }
 }
 
 void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
     if (button == LEFT) {
         if (utilPointInsideRectUI(pos, uiSelect.buttonBack)) {
-            if (gameVar->state == SELECT_WORLD) gameVar->sceneNext = TITLE;
-            else if (gameVar->state == SELECT_CHARACTER) gameVar->state = SELECT_WORLD;
+            if (gameVar->state == ST_SELECT_WORLD) gameVar->sceneNext = S_TITLE;
+            else if (gameVar->state == ST_SELECT_CHARACTER) gameVar->state = ST_SELECT_WORLD;
         }
 
-        if (gameVar->state == SELECT_WORLD) {
+        if (gameVar->state == ST_SELECT_WORLD) {
             for (int i = 0; i < 5; i++) {
                 int rect[4] = {
                     uiSelect.buttons[0], uiSelect.buttons[1] + uiSelect.buttons[3] * i,
@@ -67,7 +67,7 @@ void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
                 };
 
                 if (utilPointInsideRectUI(pos, rect)) {
-                    if (gameVar->savedWorld[i].valid) gameVar->state = SELECT_CHARACTER;
+                    if (gameVar->savedWorld[i].valid) gameVar->state = ST_SELECT_CHARACTER;
                 }
             }
 
@@ -79,7 +79,7 @@ void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
                     }
                 }
             }
-        } else if (gameVar->state == SELECT_CHARACTER) {
+        } else if (gameVar->state == ST_SELECT_CHARACTER) {
             for (int i = 0; i < 5; i++) {
                 int rect[4] = {
                     uiSelect.buttons[0], uiSelect.buttons[1] + uiSelect.buttons[3] * i,
@@ -87,7 +87,7 @@ void sceneSelectMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
                 };
 
                 if (utilPointInsideRectUI(pos, rect)) {
-                    if (gameVar->savedCharacter[i].valid) gameVar->sceneNext = FIELD;
+                    if (gameVar->savedCharacter[i].valid) gameVar->sceneNext = S_FIELD;
                 }
             }
 

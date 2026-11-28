@@ -2,6 +2,13 @@
 #define SCENE_H
 
 #include "includes.h"
+#include "types.h"
+
+extern void (*sceneReadys[])(GameVar*);
+extern void (*sceneUpdates[])(GameVar*);
+extern void (*sceneRenders[])(GameVar*);
+extern void (*sceneKeyHandles[])(GameVar*);
+extern void (*sceneMouseHandles[])(GameVar*, Vector2, int);
 
 void sceneTitleReady(GameVar*);
 void sceneTitleUpdate(GameVar*);

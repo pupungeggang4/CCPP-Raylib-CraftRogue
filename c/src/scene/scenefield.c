@@ -25,19 +25,19 @@ void sceneFieldRender(GameVar* gameVar) {
 
 void sceneFieldKeyHandle(GameVar* gameVar) {
     if (gameVar->menu) {
-        if (IsKeyPressed(KEY_ESCAPE)) gameVar->menu = 0;
+        if (IsKeyPressed(KEY_ESCAPE)) gameVar->menu = FALSE;
         sceneMenuKeyHandle(gameVar);
     } else {
-        if (IsKeyPressed(KEY_ESCAPE)) gameVar->menu = 1;
+        if (IsKeyPressed(KEY_ESCAPE)) gameVar->menu = TRUE;
     }
 }
 
 void sceneFieldMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
     if (gameVar->menu) {
-        if (utilPointInsideRectUI(pos, uiField.buttonMenu)) gameVar->menu = 0;
+        if (utilPointInsideRectUI(pos, uiField.buttonMenu)) gameVar->menu = FALSE;
         sceneMenuMouseHandle(gameVar, pos, button);
     } else {
-        if (utilPointInsideRectUI(pos, uiField.buttonMenu)) gameVar->menu = 1;
+        if (utilPointInsideRectUI(pos, uiField.buttonMenu)) gameVar->menu = TRUE;
     }
 }
 

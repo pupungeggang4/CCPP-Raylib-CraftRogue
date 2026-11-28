@@ -36,9 +36,9 @@ void sceneMenuKeyHandle(GameVar* gameVar) {
     else if (IsKeyPressed(KEY_ENTER)) {
         if (gameVar->selectedMenu == 0) gameVar->menu = 0;
         else if (gameVar->selectedMenu == 1) {
-            gameVar->sceneNext = TITLE;
+            gameVar->sceneNext = S_TITLE;
         } else if (gameVar->selectedMenu == 2) {
-            gameVar->sceneNext = TITLE;
+            gameVar->sceneNext = S_TITLE;
         } else if (gameVar->selectedMenu == 3) gameVar->running = 0;
     }
 }
@@ -48,11 +48,11 @@ void sceneMenuMouseHandle(GameVar* gameVar, Vector2 pos, int button) {
         if (utilPointInsideRectUI(pos, uiMenu.buttonResume)) {
             gameVar->menu = 0;
         } else if (utilPointInsideRectUI(pos, uiMenu.buttonGiveUp)) {
-            gameVar->sceneNext = TITLE;
+            gameVar->sceneNext = S_TITLE;
         } else if (utilPointInsideRectUI(pos, uiMenu.buttonSave)) {
-            gameVar->sceneNext = TITLE;
+            gameVar->sceneNext = S_TITLE;
         } else if (utilPointInsideRectUI(pos, uiMenu.buttonQuit)) {
-            gameVar->running = 0;
+            gameVar->running = FALSE;
         }
     }
 }

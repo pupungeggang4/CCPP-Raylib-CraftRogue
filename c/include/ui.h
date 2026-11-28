@@ -2,6 +2,7 @@
 #define UI_H
 
 #include "includes.h"
+#include "types.h"
 
 struct UITitle {
     int textTitle[4];
@@ -45,9 +46,14 @@ struct UIMenu {
     int arrow[6];
 };
 
+struct UIInventory {
+
+};
+
 extern UITitle uiTitle;
 extern UISelect uiSelect;
 extern UIField uiField;
 extern UIMenu uiMenu;
+extern UIInventory uiInventory;
 
 #endif
